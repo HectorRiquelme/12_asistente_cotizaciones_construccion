@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
 import { createServerClient } from '@/lib/supabase'
-import { generarCotizacionIA } from '@/lib/anthropic'
+import { generarCotizacionIA } from '@/lib/openai'
 
 export async function POST(request) {
   try {

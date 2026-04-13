@@ -1,4 +1,4 @@
-const ANTHROPIC_API_KEY = process.env.ANTHROPIC_API_KEY
+const OPENAI_API_KEY = process.env.OPENAI_API_KEY
 
 export async function generarCotizacionIA(descripcionProyecto, preciosReferencia) {
   const preciosTexto = preciosReferencia
@@ -30,15 +30,14 @@ Responde ÚNICAMENTE con un JSON válido (sin markdown, sin backticks) con la si
 
 Estima cantidades razonables según la descripción del proyecto. Usa los precios de la tabla como referencia. Incluye todos los items relevantes para el tipo de trabajo descrito.`
 
-  const response = await fetch('https://api.anthropic.com/v1/messages', {
+  const response = await fetch('https://api.openai.com/v1/chat/completions', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-      'x-api-key': ANTHROPIC_API_KEY,
-      'anthropic-version': '2023-06-01',
+      'Authorization': `Bearer ${OPENAI_API_KEY}`,
     },
     body: JSON.stringify({
-      model: 'claude-sonnet-4-20250514',
+      model: 'gpt-4o',
       max_tokens: 4096,
       messages: [
         {
@@ -55,7 +54,7 @@ Estima cantidades razonables según la descripción del proyecto. Usa los precio
   }
 
   const data = await response.json()
-  const textoRespuesta = data.content[0].text
+  const textoRespuesta = data.choices[0].message.content
 
   try {
     return JSON.parse(textoRespuesta)

@@ -48,7 +48,7 @@ Abrir [http://localhost:3000](http://localhost:3000)
 | `NEXT_PUBLIC_SUPABASE_URL` | URL del proyecto Supabase |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Clave pública de Supabase |
 | `SUPABASE_SERVICE_ROLE_KEY` | Clave de servicio de Supabase |
-| `ANTHROPIC_API_KEY` | API key del servicio de IA |
+| `OPENAI_API_KEY` | API key de OpenAI |
 | `RESEND_API_KEY` | API key de Resend |
 | `ADMIN_EMAIL` | Email del administrador |
 | `COMPANY_NAME` | Nombre de la empresa |
